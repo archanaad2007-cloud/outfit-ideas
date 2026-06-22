@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspo. — Modern Outfit Ideas</title>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4%;
+            position: sticky;
+            top: 0;
+            background-color: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8c8c8c;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ffffff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 4% 4rem 4%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #8c8c8c;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            font-weight: 300;
+        }
+
+        /* --- Filter Tags --- */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #121212;
+            color: #8c8c8c;
+            border: 1px solid #222;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #ffffff;
+            color: #0a0a0a;
+            border-color: #ffffff;
+        }
+
+        /* --- Lookbook Grid --- */
+        .lookbook {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4% 8rem 4%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: #121212;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #333;
+        }
+
+        /* Placeholder image using pure CSS gradients for a clean look */
+        .card-img {
+            width: 100%;
+            height: 420px;
+            background: linear-gradient(135deg, #1f1f1f 0%, #121212 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Simulating different styled boxes for placeholders */
+        .card:nth-child(2) .card-img { background: linear-gradient(135deg, #2a2522 0%, #121212 100%); }
+        .card:nth-child(3) .card-img { background: linear-gradient(135deg, #22252a 0%, #121212 100%); }
+        .card:nth-child(4) .card-img { background: linear-gradient(135deg, #252a22 0%, #121212 100%); }
+        .card:nth-child(5) .card-img { background: linear-gradient(135deg, #2a2228 0%, #121212 100%); }
+        .card:nth-child(6) .card-img { background: linear-gradient(135deg, #222a2a 0%, #121212 100%); }
+
+        .card-info {
+            padding: 1.5rem;
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #8c8c8c;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .card-items {
+            font-size: 0.85rem;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid #1a1a1a;
+            padding: 3rem 4%;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #444;
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 768px) {
+            header { padding: 1.5rem 6%; }
+            nav { display: none; } /* Kept clean for mobile layout */
+            .lookbook { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Inspo.</a>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Feed</a></li>
+                <li><a href="#">Lookbook</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Curated Wardrobe<br>Inspiration</h1>
+            <p>Minimal, modern, and effortless outfit blueprints designed to elevate your daily style aesthetic.</p>
+            
+            <div class="filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Minimalist</button>
+                <button class="filter-btn">Streetwear</button>
+                <button class="filter-btn">Smart Casual</button>
+                <button class="filter-btn">Athleisure</button>
+            </div>
+        </section>
+
+        <section class="lookbook">
+            
+            <div class="card">
+                <div class="card-img">[ Outfit Image 1 ]</div>
+                <div class="card-info">
+                    <span class="card-tag">Minimalist</span>
+                    <h3 class="card-title">Monochrome Tailoring</h3>
+                    <p class="card-items">Oversized Blazer • Wide-leg Trousers • White Sneakers</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Outfit Image 2 ]</div>
+                <div class="card-info">
+                    <span class="card-tag">Smart Casual</span>
+                    <h3 class="card-title">Autumn Knitwear</h3>
+                    <p class="card-items">Heavyweight Mockneck • Relaxed Chinos • Leather Boots</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Outfit Image 3 ]</div>
+                <div class="card-info">
+                    <span class="card-tag">Streetwear</span>
+                    <h3 class="card-title">Urban Cargo</h3>
+                    <p class="card-items">Graphic Hoodie • Technical Cargos • Retro Runners</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Outfit Image 4 ]</div>
+                <div class="card-info">
+                    <span class="card-tag">Minimalist</span>
+                    <h3 class="card-title">The Sunday Layer</h3>
+                    <p class="card-items">Linen Button-Up • Cropped Denim • Leather Mules</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Outfit Image 5 ]</div>
+                <div class="card-info">
+                    <span class="card-tag">Athleisure</span>
+                    <h3 class="card-title">Off-Duty Comfort</h3>
+                    <p class="card-items">Quarter-Zip Fleece • Ribbed Leggings • Crew Socks</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">[ Outfit Image 6 ]</div>
+                <div class="card-info">
+                    <span class="card-tag">Smart Casual</span>
+                    <h3 class="card-title">Modern Uniform</h3>
+                    <p class="card-items">Oversized Trench • Straight Jeans • Loafers</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Inspo. Built with HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>
